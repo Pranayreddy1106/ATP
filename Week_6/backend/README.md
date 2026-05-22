@@ -100,4 +100,3 @@ The `vercel.json` file enables deployment on Vercel. Configure environment varia
 ---
 
 **Language Composition**: JavaScript (85%), HTML (10.2%), CSS (4.8%)
-

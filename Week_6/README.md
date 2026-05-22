@@ -1,140 +1,252 @@
-# Employee Demo App
+# Week 6 - Employee Demo App
 
-This is a full-stack web application built with a React frontend (using Vite) and a Node.js/Express backend, using MongoDB for the database.
+## 📋 Project Overview
 
-## 📂 Project Structure
+**Week 6** focuses on building a complete full-stack web application using the **MERN stack** (MongoDB, Express, React, Node.js). The Employee Demo App is a comprehensive project that demonstrates how frontend and backend work together seamlessly.
 
-```text
-employee-demo-app/
-├── backend/
-│   ├── .env
+This is a production-ready application showcasing modern web development practices with a React-based UI, Express API server, and MongoDB database integration.
+
+## 🎯 Learning Objectives
+
+By completing this project, you will learn:
+- ✅ Setting up a full-stack development environment
+- ✅ Building REST APIs with Express.js
+- ✅ Creating interactive React components with Vite
+- ✅ Database design and MongoDB operations
+- ✅ Client-server communication with Axios
+- ✅ Form handling with react-hook-form
+- ✅ Styling with Tailwind CSS
+- ✅ Deployment on Vercel
+- ✅ Running frontend and backend simultaneously with concurrently
+
+## 🏗️ Project Structure
+
+```
+Week_6/
+├── backend/                    # Node.js + Express server
+│   ├── API/                   # REST API endpoints
+│   ├── models/                # MongoDB schemas
 │   ├── package.json
-│   └── server.js
-└── frontend/
-    ├── package.json
-    ├── vite.config.js
-    └── src/
+│   ├── server.js              # Server entry point
+│   └── vercel.json            # Deployment config
+├── frontend/                  # React + Vite application
+│   ├── src/                   # React components and pages
+│   ├── public/                # Static assets
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── vercel.json            # Deployment config
+│   └── index.html
+├── package.json               # Root dependencies
+├── eslint.config.js           # Code style rules
+├── vite.config.js             # Frontend build config
+├── index.html                 # Main HTML
+├── req.http                   # API test requests
+└── README.md                  # This file
 ```
 
-## ⚙️ Prerequisites
-- Node.js installed
-- MongoDB installed (or a MongoDB Atlas connection string)
+## 🚀 Quick Start Guide
 
----
+### Option 1: Simultaneous Execution (Recommended)
 
-## ⚡ How to Run This Project Locally
+Run both frontend and backend with a single command:
 
-### The Quick Method (Simultaneous Execution)
-1. Install `concurrently` in your root project directory:
-   ```bash
-   npm install concurrently --save-dev
-   ```
-2. Add this script to your root `package.json`:
-   ```json
-   "scripts": {
-     "dev": "concurrently \"cd backend && node server.js\" \"cd frontend && npm run dev\""
-   }
-   ```
-3. Boot both servers with a single command:
-   ```bash
-   npm run dev
-   ```
-
-### The Manual Method (Isolated Setup)
-
-#### 1. Backend Setup
-1. Open a terminal and navigate to the `backend` folder:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file in the `backend` folder and populate your variables:
-   ```env
-   PORT=3000
-   DB_URL=your_mongodb_connection_string
-   ```
-4. Start the backend server:
-   ```bash
-   node server.js
-   ```
-   *(Server runs on `http://localhost:3000`)*
-
-#### 2. Frontend Setup
-1. Open a new terminal and navigate to the `frontend` folder:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-   *(Frontend runs on `http://localhost:5173`)*
-
----
-
-## 🛠️ Steps to Create This App from Scratch
-
-### 1. Initial Root Setup
 ```bash
-mkdir employee-demo-app
-cd employee-demo-app
+# From Week_6 directory
+npm install concurrently --save-dev
+
+# Add this to package.json scripts:
+"dev": "concurrently \"cd backend && node server.js\" \"cd frontend && npm run dev\""
+
+# Run both:
+npm run dev
 ```
 
-### 2. Creating the Backend Server
-1. Initialize the Node project:
-   ```bash
-   mkdir backend
-   cd backend
-   npm init -y
-   ```
-2. Install necessary packages:
-   ```bash
-   npm install express mongoose dotenv cors
-   ```
-3. Update `package.json` to enable ES6 module imports:
-   ```json
-   "type": "module"
-   ```
-4. Create a `server.js` file and initialize the Express application:
-   ```javascript
-   import express from "express";
-   import cors from "cors";
-   import dotenv from "dotenv";
+**Access the application:**
+- Frontend: `http://localhost:5173`
+- Backend: `http://localhost:3000`
 
-   dotenv.config();
+### Option 2: Manual Setup (For Learning)
 
-   const app = express();
-   app.use(express.json());
-   app.use(cors());
+#### Start Backend
+```bash
+cd backend
+npm install
+# Create .env file with PORT and DB_URL
+node server.js
+```
+Backend runs on `http://localhost:3000`
 
-   const PORT = process.env.PORT || 3000;
-   app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-   ```
+#### Start Frontend (New Terminal)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Frontend runs on `http://localhost:5173`
 
-### 3. Creating the Frontend Server
-1. Navigate back to the root folder and initialize the Vite project:
-   ```bash
-   cd ..
-   npm create vite@latest frontend -- --template react
-   ```
-2. Install the baseline dependencies:
-   ```bash
-   cd frontend
-   npm install
-   ```
-3. Install routing, state management, and styling tools:
-   ```bash
-   npm install react-router-dom axios react-hook-form tailwindcss @tailwindcss/vite
-   ```
-4. Start your local layout build:
-   ```bash
-   npm run dev
-   ```
-DEPLOYMENT link- https://emp-app-frontend-v2.vercel.app/
+## 📂 Subdirectories
+
+### Backend (`./backend/`)
+Complete backend server implementation with:
+- Express.js REST API
+- MongoDB integration via Mongoose
+- Route handlers for CRUD operations
+- Database models for data structure
+
+**Details**: See [Backend README](./backend/README.md)
+
+### Frontend (`./frontend/`)
+Interactive React user interface featuring:
+- Vite for lightning-fast development
+- Responsive design with Tailwind CSS
+- React Router for navigation
+- Form handling with react-hook-form
+- HTTP requests with Axios
+
+**Details**: See [Frontend README](./frontend/README.md)
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|-------|---------------|
+| **Frontend** | React 18, Vite, Tailwind CSS, React Router, Axios |
+| **Backend** | Node.js, Express.js, MongoDB, Mongoose |
+| **Authentication** | JWT (JSON Web Tokens) |
+| **Deployment** | Vercel (Frontend & Backend) |
+| **Build Tools** | Vite, ESLint, npm |
+
+## 📊 Repository Statistics
+
+- **Primary Language**: JavaScript (85%)
+- **Markup**: HTML (10.2%)
+- **Styling**: CSS (4.8%)
+
+## 🔗 Live Deployment
+
+**Frontend**: [https://emp-app-frontend-v2.vercel.app/](https://emp-app-frontend-v2.vercel.app/)
+
+## 📝 API Testing
+
+Use the provided `req.http` file with:
+- VS Code REST Client extension
+- Postman
+- Insomnia
+
+Sample requests included for all common operations.
+
+## 🎓 Key Concepts Covered
+
+### Frontend Development
+- React Hooks (useState, useEffect, useContext)
+- Component composition and reusability
+- State management basics
+- Responsive design patterns
+- Form validation
+
+### Backend Development
+- RESTful API design
+- HTTP methods (GET, POST, PUT, DELETE)
+- Middleware implementation
+- Database operations (CRUD)
+- Error handling
+
+### Full-Stack Integration
+- Client-server communication
+- Environment configuration
+- Deployment strategies
+- Development vs. production builds
+
+## 📚 Prerequisites
+
+Before starting, ensure you have:
+- **Node.js** (v14 or higher) - [Download](https://nodejs.org/)
+- **npm** (comes with Node.js)
+- **Git** (for version control)
+- **MongoDB** account (Atlas for cloud) - [Sign up](https://www.mongodb.com/cloud/atlas)
+- **Code Editor** (VS Code recommended)
+
+## 🚢 Deployment Guide
+
+### Deploy Backend (Node.js Server)
+
+1. Push code to GitHub
+2. Connect repository to Vercel
+3. Set environment variables:
+   - `PORT`
+   - `DB_URL` (MongoDB connection string)
+4. Deploy
+
+### Deploy Frontend (React App)
+
+1. Push code to GitHub
+2. Connect repository to Vercel
+3. Configure build settings (usually automatic with Vite)
+4. Deploy
+
+Both are automatically redeployed on git push to main branch.
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**CORS Errors**
+- Ensure backend is running
+- Check CORS configuration in Express
+- Verify frontend API URL matches backend
+
+**MongoDB Connection Issues**
+- Verify connection string in `.env`
+- Check IP whitelist in MongoDB Atlas
+- Ensure network connection is stable
+
+**Port Already in Use**
+- Kill process: `lsof -ti:3000 | xargs kill -9` (port 3000)
+- Or change port in `.env`
+
+**Module Not Found**
+- Run `npm install` in respective directory
+- Clear node_modules: `rm -rf node_modules && npm install`
+
+## 📖 Learning Resources
+
+- [React Documentation](https://react.dev)
+- [Express.js Guide](https://expressjs.com/)
+- [MongoDB Manual](https://docs.mongodb.com/manual/)
+- [Vite Documentation](https://vitejs.dev/)
+- [Tailwind CSS Docs](https://tailwindcss.com/docs)
+
+## ✅ Project Checklist
+
+- [ ] Backend server running successfully
+- [ ] Frontend loads without errors
+- [ ] Can create employee records
+- [ ] Can read/fetch employee data
+- [ ] Can update employee information
+- [ ] Can delete employee records
+- [ ] Frontend communicates with backend
+- [ ] All styling looks responsive
+- [ ] Deployed on Vercel
+
+## 🤝 Contributing
+
+For improvements or bug fixes:
+1. Create a new branch
+2. Make changes
+3. Test thoroughly
+4. Commit with clear messages
+5. Push and create a pull request
+
+## 📄 License
+
+This project is part of ATP Course - Week 6 Assignment
+
+## 👨‍💻 Author
+
+- **Student**: Pranayreddy1106
+- **Repository**: ATP_24EG105C09
+- **Submission**: Week 6 Project
+
+---
+
+**Last Updated**: May 2026
+**Status**: ✅ Complete
